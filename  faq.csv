@@ -1,0 +1,16 @@
+import pandas as pd
+from difflib import get_close_matches
+
+df = pd.read_csv("database/faq.csv")
+
+questions = df["Question"].tolist()
+
+user_question = input("You: ")
+
+match = get_close_matches(user_question, questions, n=1, cutoff=0.6)
+
+if match:
+    answer = df[df["Question"] == match[0]]["Answer"].values[0]
+    print("Bot:", answer)
+else:
+    print("Bot: I don't know.")
